@@ -2,7 +2,7 @@
   "name": "rentavoz-functions",
   "description": "Cloud Functions for RentaVoz (푸시 알림)",
   "engines": {
-    "node": "20"
+    "node": "22"
   },
   "main": "index.js",
   "private": true,
