@@ -717,4 +717,10 @@ class SEn extends S {
   @override
   String get deleteAccountReauthApple =>
       'You will be asked to confirm with your Apple account.';
+
+  @override
+  String get commonYes => 'Yes';
+
+  @override
+  String get commonNo => 'No';
 }

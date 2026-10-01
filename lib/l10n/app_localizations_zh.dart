@@ -695,4 +695,10 @@ class SZh extends S {
 
   @override
   String get deleteAccountReauthApple => '将要求您通过Apple账户确认。';
+
+  @override
+  String get commonYes => '是';
+
+  @override
+  String get commonNo => '否';
 }

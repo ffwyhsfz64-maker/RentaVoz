@@ -267,5 +267,7 @@
   "deleteAccountWarning": "所有数据和评价将被永久删除。",
   "continueWithApple": "使用Apple继续",
   "appleSignInError": "Apple登录错误",
-  "deleteAccountReauthApple": "将要求您通过Apple账户确认。"
+  "deleteAccountReauthApple": "将要求您通过Apple账户确认。",
+  "commonYes": "是",
+  "commonNo": "否"
 }

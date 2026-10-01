@@ -28,7 +28,8 @@ platform :ios do
     )
 
     # Flutter 빌드 (아카이브)
-    sh("cd .. && flutter build ipa --release --dart-define=GOOGLE_API_KEY=AIzaSyDVIvgmjznkZs2wZ4dtYczdX5ikCCKbZ8A 2>&1")
+    google_api_key = ENV["GOOGLE_API_KEY"] or UI.user_error!("GOOGLE_API_KEY 환경변수가 필요합니다. 예: GOOGLE_API_KEY=AIza... fastlane release")
+    sh("cd .. && flutter build ipa --release --dart-define=GOOGLE_API_KEY=#{google_api_key} 2>&1")
 
     # xcodebuild export (flutter가 자동 export 실패하므로 수동)
     sh("cd .. && xcodebuild -exportArchive \
@@ -92,7 +93,8 @@ platform :ios do
       provisioning_name: "RentaVoz AppStore Distribution"
     )
 
-    sh("cd .. && flutter build ipa --release --dart-define=GOOGLE_API_KEY=AIzaSyDVIvgmjznkZs2wZ4dtYczdX5ikCCKbZ8A 2>&1")
+    google_api_key = ENV["GOOGLE_API_KEY"] or UI.user_error!("GOOGLE_API_KEY 환경변수가 필요합니다. 예: GOOGLE_API_KEY=AIza... fastlane release")
+    sh("cd .. && flutter build ipa --release --dart-define=GOOGLE_API_KEY=#{google_api_key} 2>&1")
 
     sh("cd .. && xcodebuild -exportArchive \
       -archivePath build/ios/archive/Runner.xcarchive \

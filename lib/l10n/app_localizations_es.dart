@@ -722,4 +722,10 @@ class SEs extends S {
   @override
   String get deleteAccountReauthApple =>
       'Se solicitará confirmación con tu cuenta de Apple.';
+
+  @override
+  String get commonYes => 'Sí';
+
+  @override
+  String get commonNo => 'No';
 }

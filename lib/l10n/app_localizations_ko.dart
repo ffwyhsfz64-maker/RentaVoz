@@ -700,4 +700,10 @@ class SKo extends S {
 
   @override
   String get deleteAccountReauthApple => 'Apple 계정으로 확인이 요청됩니다.';
+
+  @override
+  String get commonYes => '예';
+
+  @override
+  String get commonNo => '아니오';
 }

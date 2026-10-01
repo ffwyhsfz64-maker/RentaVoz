@@ -700,4 +700,10 @@ class SJa extends S {
 
   @override
   String get deleteAccountReauthApple => 'Appleアカウントで確認が求められます。';
+
+  @override
+  String get commonYes => 'はい';
+
+  @override
+  String get commonNo => 'いいえ';
 }

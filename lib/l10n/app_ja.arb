@@ -267,5 +267,7 @@
   "deleteAccountWarning": "すべてのデータとレビューが完全に削除されます。",
   "continueWithApple": "Appleで続ける",
   "appleSignInError": "Appleでのサインインエラー",
-  "deleteAccountReauthApple": "Appleアカウントで確認が求められます。"
+  "deleteAccountReauthApple": "Appleアカウントで確認が求められます。",
+  "commonYes": "はい",
+  "commonNo": "いいえ"
 }

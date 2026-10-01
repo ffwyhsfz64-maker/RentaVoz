@@ -267,5 +267,7 @@
   "deleteAccountWarning": "All your data and reviews will be permanently deleted.",
   "continueWithApple": "Continue with Apple",
   "appleSignInError": "Error signing in with Apple",
-  "deleteAccountReauthApple": "You will be asked to confirm with your Apple account."
+  "deleteAccountReauthApple": "You will be asked to confirm with your Apple account.",
+  "commonYes": "Yes",
+  "commonNo": "No"
 }

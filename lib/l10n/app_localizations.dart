@@ -1440,6 +1440,18 @@ abstract class S {
   /// In es, this message translates to:
   /// **'Se solicitará confirmación con tu cuenta de Apple.'**
   String get deleteAccountReauthApple;
+
+  /// No description provided for @commonYes.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí'**
+  String get commonYes;
+
+  /// No description provided for @commonNo.
+  ///
+  /// In es, this message translates to:
+  /// **'No'**
+  String get commonNo;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

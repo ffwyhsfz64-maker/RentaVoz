@@ -301,11 +301,11 @@ class _ReviewDetailScreenState extends State<ReviewDetailScreen> {
                   ),
                 ),
                 if (review.rentalType == 'room') ...[
-                  _BoolRow(label: s.sharedBathroom, value: review.sharedBathroom, invertColor: true),
-                  _BoolRow(label: s.sharedKitchen, value: review.sharedKitchen, invertColor: true),
+                  _BoolRow(label: s.sharedBathroom, value: review.sharedBathroom),
+                  _BoolRow(label: s.sharedKitchen, value: review.sharedKitchen),
                 ],
                 _BoolRow(label: s.formalContract, value: review.hadFormalContract),
-                _BoolRow(label: s.avalRequired, value: review.avalRequired, invertColor: true),
+                _BoolRow(label: s.avalRequired, value: review.avalRequired),
                 _BoolRow(label: s.depositReturned, value: review.depositReturned),
                 _BoolRow(label: s.utilitiesIncluded, value: review.utilitiesIncluded),
               ],
@@ -905,16 +905,16 @@ class _InfoTile extends StatelessWidget {
 }
 
 class _BoolRow extends StatelessWidget {
-  const _BoolRow({required this.label, required this.value, this.invertColor = false});
+  const _BoolRow({required this.label, required this.value});
   final String label;
   final bool value;
-  final bool invertColor;
 
   @override
   Widget build(BuildContext context) {
-    // 아이콘 모양은 실제 값(예/아니오)을 그대로 표현하고,
-    // 색상만 좋음(녹색)/나쁨(빨강)을 나타낸다. invertColor는 색상에만 영향.
-    final positive = invertColor ? !value : value;
+    final s = S.of(context)!;
+    // 값(예/아니오)을 아이콘·텍스트·색상으로 일관되게 표현한다.
+    // 예=초록(체크), 아니오=빨강(취소).
+    final color = value ? const Color(0xFF2E7D32) : Colors.red;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -922,10 +922,14 @@ class _BoolRow extends StatelessWidget {
           Icon(
             value ? Icons.check_circle_outline : Icons.cancel_outlined,
             size: 18,
-            color: positive ? const Color(0xFF2E7D32) : Colors.red,
+            color: color,
           ),
           const SizedBox(width: 8),
-          Text(label),
+          Expanded(child: Text(label)),
+          Text(
+            value ? s.commonYes : s.commonNo,
+            style: TextStyle(color: color, fontWeight: FontWeight.w600),
+          ),
         ],
       ),
     );
