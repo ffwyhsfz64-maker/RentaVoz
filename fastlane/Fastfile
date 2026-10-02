@@ -161,4 +161,29 @@ platform :ios do
     )
   end
 
+  # ── 재업로드·메타데이터 변경 없이 심사 제출만 ────────────
+  # (버전이 ASC에 이미 준비돼 있고 빌드도 선택된 상태에서,
+  #  versionString 중복 쓰기를 피하려고 metadata/screenshots를 건너뜀)
+  desc "이미 준비된 버전을 심사 제출만 (재업로드/메타데이터 변경 없음)"
+  lane :submit_only do
+    key = api_key
+    upload_to_app_store(
+      api_key:             key,
+      skip_binary_upload:  true,
+      skip_metadata:       true,
+      skip_screenshots:    true,
+      submit_for_review:   true,
+      automatic_release:   true,
+      force:               true,
+      precheck_include_in_app_purchases: false,
+      submission_information: {
+        add_id_info_uses_idfa:                  false,
+        export_compliance_uses_encryption:       false,
+        export_compliance_is_exempt:             true,
+        content_rights_has_rights:               true,
+        content_rights_contains_third_party_content: false
+      }
+    )
+  end
+
 end
